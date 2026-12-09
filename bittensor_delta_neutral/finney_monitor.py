@@ -120,7 +120,7 @@ def poll_sn116_sn113_launch_readiness(
                     timeout=timeout,
                 ).read()
             )
-            closed = bool(r1.get("closed_to_new_submissions", True))
+            closed = bool(r1.get("closed_to_new_submissions", False))
             if not closed:
                 open_doors += 1
             entry.update(
